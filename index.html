@@ -238,6 +238,11 @@ details.fold>summary .lbl-close{display:none}
 details.fold[open]>summary .lbl-open{display:none}
 details.fold[open]>summary .lbl-close{display:inline}
 details.fold .sit-body{padding:16px 0 20px}
+details.fold-sub{margin:18px 0 0}
+details.fold-sub>summary{padding:9px 15px;font-size:13px;background:transparent;border-color:var(--line);color:var(--muted)}
+details.fold-sub>summary:hover{background:#151515}
+details.fold-sub .sit-body{padding:14px 0 16px}
+
 pre.cmd{background:#070707;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;color:#d8d2ce;margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
 pre.cmd code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 table.cfg{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
@@ -363,7 +368,7 @@ table.cfg td:last-child{color:var(--ink)}
 <section class="page" id="parcours" aria-labelledby="t-parcours">
   <p class="eyebrow">01 / Parcours</p>
   <h2 id="t-parcours">Un <span class="accent">parcours</span> construit par étapes.</h2>
-  <p class="lead">Quatre étapes, du baccalauréat au BTS SIO, option SISR. Après un bachelor informatique puis une licence de lettres modernes, j’ai choisi de m’orienter vers les systèmes et les réseaux : c’est ce qui m’a conduit au BTS SIO, option SISR.</p>
+  <p class="lead">Après un bachelor informatique puis une licence de lettres modernes, j’ai choisi les systèmes et les réseaux : c’est ce qui m’a conduit au BTS SIO, option SISR.</p>
   <div class="card">
     <ol class="timeline">
       <li>
@@ -493,9 +498,17 @@ table.cfg td:last-child{color:var(--ink)}
     <details class="fold">
       <summary><span class="lbl-open">Voir la réalisation ↓</span><span class="lbl-close">Masquer les détails ↑</span></summary>
       <div class="sit-body">
-        <div class="sit-part"><h4>1 · Contexte technique</h4><p>Mise en service de GLPI 11.0.4 sur la VM Debian 13 du laboratoire personnel, avant la mise en place de l’annuaire LDAP. La VM est accessible via Tailscale et en SSH par clé. Le travail reproduit le Lab 1 de l’école (domaine ief2i.lan), sans accès au Proxmox de l’école.</p></div>
-        <div class="sit-part"><h4>2 · Machines et équipements</h4><p>VM Debian 13 (trixie) · GLPI 11.0.4 · Apache · MariaDB · PHP 8.4 · OpenLDAP (slapd) · certificat auto-signé LDAPS.</p></div>
-        <div class="sit-part"><h4>3 · Configuration réalisée</h4>
+      <div class="sit-part"><h4>1 · Contexte technique</h4><p>Mise en service de GLPI 11.0.4 sur la VM Debian 13 du laboratoire personnel, avant la mise en place de l’annuaire LDAP. La VM est accessible via Tailscale et en SSH par clé. Le travail reproduit le Lab 1 de l’école (domaine ief2i.lan), sans accès au Proxmox de l’école.</p></div>
+      <div class="sit-part"><h4>2 · Étapes essentielles</h4><p>1 — Installation de GLPI en console : vérification Apache / MariaDB / PHP 8.4, ajout de 2 extensions PHP, création de la base db25_glpi et de l’utilisateur glpi_adm, suppression du fichier d’installation. 2 — Installation d’OpenLDAP et création des OU synch et glpi-users, du compte glpisync et des utilisateurs user1 / user2. 3 — Activation de LDAPS (port 636, certificat auto-signé). 4 — Déclaration de l’annuaire dans GLPI. 5 — Import de user1 et user2. 6 — Test de synchronisation.</p></div>
+      <div class="sit-part"><h4>3 · Côté école (Lab 1)</h4><p>GLPI 11.0.4 installé sur la VM 148 (Debian 13) : base créée, première connexion fonctionnelle, annuaire « Active Directory IEF2I » enregistré. Contrôleur de domaine SRV-DC construit (VM 443, Windows Server 2025, domaine ief2i.lan, 172.16.1.1, OU synch et glpi-users, comptes glpisync, user1, user2). Liaison GLPI ↔ annuaire validée : le test de connexion fonctionne.</p></div>
+      <div class="sit-part"><h4>4 · Preuves disponibles</h4><p>Base db25_glpi (442 tables) ; GLPI accessible en localhost et via Tailscale ; user1 et user2 importés ; synchronisation validée par le test du téléphone (0100000001 → 0600000001, fiche GLPI mise à jour).</p></div>
+      <div class="sit-part"><h4>5 · Résultats et bilan</h4><p>GLPI fonctionnel et sécurisé, annuaire centralisé, import puis synchronisation validés. L’annuaire est la source de vérité des identités, GLPI vient y chercher les utilisateurs, et la synchronisation garantit que les deux restent cohérents dans le temps. L’import crée les comptes, la synchronisation les met à jour : deux actions différentes, dans deux menus différents de GLPI.</p></div>
+      <div class="sit-part"><h4>6 · Compétences mobilisées</h4><p>Bloc 1 (U5) — Support et mise à disposition de services informatiques : <strong>B1.1</strong> Gérer le patrimoine informatique ; <strong>B1.2</strong> Répondre aux incidents et aux demandes d’assistance et d’évolution ; <strong>B1.5</strong> Mettre à disposition des utilisateurs un service informatique.</p></div>
+      <details class="fold fold-sub">
+      <summary><span class="lbl-open">Détails techniques ↓</span><span class="lbl-close">Masquer les détails techniques ↑</span></summary>
+      <div class="sit-body">
+      <div class="sit-part"><h4>1 · Machines et équipements</h4><p>VM Debian 13 (trixie) · GLPI 11.0.4 · Apache · MariaDB · PHP 8.4 · OpenLDAP (slapd) · certificat auto-signé LDAPS.</p></div>
+      <div class="sit-part"><h4>2 · Configuration réalisée</h4>
           <table class="cfg">
             <tr><th>Réglage</th><th>Valeur</th></tr>
             <tr><td>Serveur GLPI</td><td>ldaps://127.0.0.1 — port 636</td></tr>
@@ -509,8 +522,7 @@ table.cfg td:last-child{color:var(--ink)}
             <tr><td>Compte GLPI</td><td>glpi_adm</td></tr>
           </table>
         </div>
-        <div class="sit-part"><h4>4 · Étapes essentielles</h4><p>1 — Installation de GLPI en console : vérification Apache / MariaDB / PHP 8.4, ajout de 2 extensions PHP, création de la base db25_glpi et de l’utilisateur glpi_adm, suppression du fichier d’installation. 2 — Installation d’OpenLDAP et création des OU synch et glpi-users, du compte glpisync et des utilisateurs user1 / user2. 3 — Activation de LDAPS (port 636, certificat auto-signé). 4 — Déclaration de l’annuaire dans GLPI. 5 — Import de user1 et user2. 6 — Test de synchronisation.</p></div>
-        <div class="sit-part"><h4>5 · Commandes utiles</h4>
+      <div class="sit-part"><h4>3 · Commandes utiles</h4>
           <pre class="cmd"><code># Lire la base de l’annuaire
 ldapsearch -x -H ldap://localhost -b dc=ief2i,dc=lan \
   -D "cn=admin,dc=ief2i,dc=lan" -w "MOT_DE_PASSE_ADMIN" -LLL dn
@@ -535,13 +547,11 @@ su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
 su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
   ldap:synchronize_users -u -s 1 -f '(uid=user1)' -n"</code></pre>
         </div>
-        <div class="sit-part"><h4>6 · Difficultés et solutions</h4><p>Base existante mais vide, utilisateur sans mot de passe utilisable — résolu sans réinstaller la VM. Certificat LDAPS : le nom ne correspond pas car localhost résout en IPv6 (::1) — ajouter IP:::1 dans les SAN du certificat et le régénérer. Import GLPI « Aucun utilisateur trouvé » alors que l’annuaire répond — champ de synchronisation écrit entryUUID au lieu de entryuuid (minuscules). GLPI ne se connecte pas en LDAPS — serveur saisi sans le préfixe ldaps:// (serveur = ldaps://127.0.0.1, port 636). Erreur 80 au paramétrage TLS — slapd n’a pas encore le groupe ssl-cert : redémarrer slapd puis refaire le ldapmodify.</p></div>
-        <div class="sit-part"><h4>7 · Côté école (Lab 1)</h4><p>GLPI 11.0.4 installé sur la VM 148 (Debian 13) : base créée, première connexion fonctionnelle, annuaire « Active Directory IEF2I » enregistré. Contrôleur de domaine SRV-DC construit (VM 443, Windows Server 2025, domaine ief2i.lan, 172.16.1.1, OU synch et glpi-users, comptes glpisync, user1, user2). Liaison GLPI ↔ annuaire validée : le test de connexion fonctionne.</p></div>
-        <div class="sit-part"><h4>8 · Preuves disponibles</h4><p>Base db25_glpi (442 tables) ; GLPI accessible en localhost et via Tailscale ; user1 et user2 importés ; synchronisation validée par le test du téléphone (0100000001 → 0600000001, fiche GLPI mise à jour).</p></div>
-        <div class="sit-part"><h4>9 · Résultats et bilan</h4><p>GLPI fonctionnel et sécurisé, annuaire centralisé, import puis synchronisation validés. L’annuaire est la source de vérité des identités, GLPI vient y chercher les utilisateurs, et la synchronisation garantit que les deux restent cohérents dans le temps. L’import crée les comptes, la synchronisation les met à jour : deux actions différentes, dans deux menus différents de GLPI.</p></div>
-        <div class="sit-part"><h4>10 · Compétences mobilisées</h4><p>Bloc 1 (U5) — Support et mise à disposition de services informatiques : <strong>B1.1</strong> Gérer le patrimoine informatique ; <strong>B1.2</strong> Répondre aux incidents et aux demandes d’assistance et d’évolution ; <strong>B1.5</strong> Mettre à disposition des utilisateurs un service informatique.</p></div>
+      <div class="sit-part"><h4>4 · Difficultés et solutions</h4><p>Base existante mais vide, utilisateur sans mot de passe utilisable — résolu sans réinstaller la VM. Certificat LDAPS : le nom ne correspond pas car localhost résout en IPv6 (::1) — ajouter IP:::1 dans les SAN du certificat et le régénérer. Import GLPI « Aucun utilisateur trouvé » alors que l’annuaire répond — champ de synchronisation écrit entryUUID au lieu de entryuuid (minuscules). GLPI ne se connecte pas en LDAPS — serveur saisi sans le préfixe ldaps:// (serveur = ldaps://127.0.0.1, port 636). Erreur 80 au paramétrage TLS — slapd n’a pas encore le groupe ssl-cert : redémarrer slapd puis refaire le ldapmodify.</p></div>
       </div>
-    </details>
+      </details>
+      </div>
+      </details>
   </article>
 
   <!-- Situation 02 : Infrastructure réseau virtualisée -->
@@ -574,17 +584,22 @@ su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
     <details class="fold">
       <summary><span class="lbl-open">Voir la réalisation ↓</span><span class="lbl-close">Masquer les détails ↑</span></summary>
       <div class="sit-body">
-        <div class="sit-part"><h4>1 · Contexte technique</h4><p>Travaux pratiques — administration réseau : construire le réseau du laboratoire sur le Proxmox de l’école (serveur pve1, VM 234), sans toucher aux ressources des autres étudiants.</p></div>
-        <div class="sit-part"><h4>2 · Machines et équipements</h4><p>Proxmox VE (<strong>pve1</strong>) · Linux Bridge (vmbr0 externe, vmbr1 interne) · pfSense (WAN / LAN / OPT) · clones AD &amp; GLPI · domaine ief2i.lan · DC 172.16.1.1.</p></div>
-        <div class="sit-part"><h4>3 · Configuration réalisée</h4><p>Bridge interne vmbr1 (sans IP ni passerelle) ; bridge externe vmbr0 ; clones complets des templates AD et GLPI branchés sur le bridge interne ; pare-feu pfSense configuré (WAN / LAN / OPT).</p></div>
-        <div class="sit-part"><h4>4 · Étapes essentielles</h4><p>Repérage des VM et templates du pool ; identification des bridges (externe / interne) ; clonage complet des templates AD et GLPI ; branchement des clones sur le bridge interne ; configuration pfSense.</p></div>
-        <div class="sit-part"><h4>5 · Outils utilisés</h4><p>Interface web Proxmox (pool, VM, bridges, clones) et interface pfSense. Le travail a été réalisé dans les interfaces web, pas en ligne de commande.</p></div>
-        <div class="sit-part"><h4>6 · Difficultés et limites</h4><p>La création d’un bridge est réservée à l’admin : c’est une limite de mes droits, identifiée sans être dépassée. Le réseau reste isolé : les clones ne communiquent que sur le bridge interne.</p></div>
-        <div class="sit-part"><h4>7 · Preuves disponibles</h4><p>Plan réseau du lab (bridges, WAN / LAN / OPT).</p></div>
-        <div class="sit-part"><h4>8 · Résultats et bilan</h4><p>VM visibles dans le pool, bridges identifiés (externe / interne), clones rattachés au bridge interne. La création d’un bridge est réservée à l’admin.</p></div>
-        <div class="sit-part"><h4>9 · Compétences mobilisées</h4><p>Bloc 2 (U6) — Administration des systèmes et des réseaux, option SISR : concevoir une infrastructure réseau ; installer, tester et déployer ; exploiter, dépanner et superviser.</p></div>
+      <div class="sit-part"><h4>1 · Contexte technique</h4><p>Travaux pratiques — administration réseau : construire le réseau du laboratoire sur le Proxmox de l’école (serveur pve1, VM 234), sans toucher aux ressources des autres étudiants.</p></div>
+      <div class="sit-part"><h4>2 · Étapes essentielles</h4><p>Repérage des VM et templates du pool ; identification des bridges (externe / interne) ; clonage complet des templates AD et GLPI ; branchement des clones sur le bridge interne ; configuration pfSense.</p></div>
+      <div class="sit-part"><h4>3 · Outils utilisés</h4><p>Interface web Proxmox (pool, VM, bridges, clones) et interface pfSense. Le travail a été réalisé dans les interfaces web, pas en ligne de commande.</p></div>
+      <div class="sit-part"><h4>4 · Preuves disponibles</h4><p>Plan réseau du lab (bridges, WAN / LAN / OPT).</p></div>
+      <div class="sit-part"><h4>5 · Résultats et bilan</h4><p>VM visibles dans le pool, bridges identifiés (externe / interne), clones rattachés au bridge interne. La création d’un bridge est réservée à l’admin.</p></div>
+      <div class="sit-part"><h4>6 · Compétences mobilisées</h4><p>Bloc 2 (U6) — Administration des systèmes et des réseaux, option SISR : concevoir une infrastructure réseau ; installer, tester et déployer ; exploiter, dépanner et superviser.</p></div>
+      <details class="fold fold-sub">
+      <summary><span class="lbl-open">Détails techniques ↓</span><span class="lbl-close">Masquer les détails techniques ↑</span></summary>
+      <div class="sit-body">
+      <div class="sit-part"><h4>1 · Machines et équipements</h4><p>Proxmox VE (<strong>pve1</strong>) · Linux Bridge (vmbr0 externe, vmbr1 interne) · pfSense (WAN / LAN / OPT) · clones AD &amp; GLPI · domaine ief2i.lan · DC 172.16.1.1.</p></div>
+      <div class="sit-part"><h4>2 · Configuration réalisée</h4><p>Bridge interne vmbr1 (sans IP ni passerelle) ; bridge externe vmbr0 ; clones complets des templates AD et GLPI branchés sur le bridge interne ; pare-feu pfSense configuré (WAN / LAN / OPT).</p></div>
+      <div class="sit-part"><h4>3 · Difficultés et limites</h4><p>La création d’un bridge est réservée à l’admin : c’est une limite de mes droits, identifiée sans être dépassée. Le réseau reste isolé : les clones ne communiquent que sur le bridge interne.</p></div>
       </div>
-    </details>
+      </details>
+      </div>
+      </details>
   </article>
 
   <!-- Situation 03 : Numérisation -->
@@ -633,13 +648,13 @@ su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
       <span class="sit-num">04</span>
       <div><h3>Cybersécurité et journalisation</h3><p>U7 · protection et traçabilité · Bloc 3 (U7)</p></div>
     </div>
-    <p class="sit-origin"><strong>Origine :</strong> atelier en classe — travaux pratiques de cybersécurité (U7), après la mise en place du réseau isolé. Compétence mobilisée aussi pendant le stage Smile by E&amp;M (mission 03 — sécurisation du réseau local), documenté dans le rapport de stage.</p>
+    <p class="sit-origin"><strong>Origine :</strong> deux volets : travaux pratiques de cybersécurité (U7) et stage Smile by E&amp;M — mission 03 (sécurisation du réseau local), documenté dans le rapport de stage.</p>
     <div class="sit-summary">
       <dl>
-        <dt>Objectif</dt><dd>Tracer les événements, diagnostiquer à partir des journaux, et évaluer les risques avant de choisir des mesures.</dd>
+        <dt>Objectif</dt><dd>Tracer les événements, évaluer les risques, et sécuriser un réseau local.</dd>
         <dt>Problématique</dt><dd>Comprendre un incident à partir de traces dispersées sur plusieurs sources.</dd>
         <dt>Technologie</dt><dd>Journaux Windows et Linux, analyse de risques.</dd>
-        <dt>Résultat</dt><dd>Diagnostic par comparaison des journaux, niveau de risque justifié par une échelle documentée.</dd>
+        <dt>Résultat</dt><dd>Diagnostic par comparaison des journaux, niveau de risque justifié par une échelle documentée ; mots de passe renforcés et fiche de documentation du réseau.</dd>
       </dl>
     </div>
     <div class="sit-diagram" role="img" aria-label="Schéma : poste, serveur et annuaire, journaux, corrélation, analyse de risques">
@@ -657,15 +672,21 @@ su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
     <details class="fold">
       <summary><span class="lbl-open">Voir la réalisation ↓</span><span class="lbl-close">Masquer les détails ↑</span></summary>
       <div class="sit-body">
-        <div class="sit-part"><h4>1 · Contexte technique</h4><p>Travaux pratiques — cybersécurité (U7) : exploiter les journaux du laboratoire et raisonner sur les risques, après la mise en place du réseau isolé (TP journalisation du 27/10).</p></div>
-        <div class="sit-part"><h4>2 · Environnement technique</h4><p>Journaux Windows (Observateur d’événements) et Linux (journald / syslog) · triade CIA · RGPD · échelle vraisemblance × impact.</p></div>
-        <div class="sit-part"><h4>3 · Étapes essentielles</h4><p>Collecte et lecture des journaux (poste, serveur, annuaire), corrélation avec l’heure de l’incident, analyse de risques : actif → menace → vulnérabilité → scénario → traitement et risque résiduel.</p></div>
-        <div class="sit-part"><h4>4 · Outils utilisés</h4><p>Observateur d’événements Windows, journald et syslog sous Linux. Le travail a été réalisé dans les journaux système, pas en ligne de commande.</p></div>
-        <div class="sit-part"><h4>5 · Résultats et bilan</h4><p>Méthode appliquée : un incident se diagnostique en comparant les journaux des différentes sources ; le niveau de risque est justifié par une échelle documentée.</p></div>
-        <div class="sit-part"><h4>6 · Preuves disponibles</h4><p>Grille d’analyse de risques et méthode de corrélation des journaux.</p></div>
-        <div class="sit-part"><h4>7 · Compétences mobilisées</h4><p>Bloc 3 (U7) — Cybersécurité des services informatiques, option SISR : protéger les données personnelles, préserver l’identité numérique, sécuriser les équipements et usages, garantir disponibilité, intégrité et confidentialité.</p></div>
+      <div class="sit-part"><h4>1 · Contexte technique</h4><p>Travaux pratiques — cybersécurité (U7) : exploiter les journaux du laboratoire et raisonner sur les risques, après la mise en place du réseau isolé (TP journalisation du 27/10).</p></div>
+      <div class="sit-part"><h4>2 · En travaux pratiques (U7)</h4><p>Collecte et lecture des journaux (poste, serveur, annuaire), corrélation avec l’heure de l’incident, analyse de risques : actif → menace → vulnérabilité → scénario → traitement et risque résiduel.</p></div>
+      <div class="sit-part"><h4>3 · En stage (Smile by E&M)</h4><p>Smile by E&amp;M Conciergerie SARL — mission 03 : box, switch et Wi-Fi listés ; mots de passe renforcés ; fiche avec les réglages et les accès du réseau.</p></div>
+      <div class="sit-part"><h4>4 · Résultats et bilan</h4><p>Méthode appliquée : un incident se diagnostique en comparant les journaux des différentes sources ; le niveau de risque est justifié par une échelle documentée.</p></div>
+      <div class="sit-part"><h4>5 · Preuves disponibles</h4><p>Grille d’analyse de risques et méthode de corrélation des journaux.</p></div>
+      <div class="sit-part"><h4>6 · Compétences mobilisées</h4><p>Bloc 3 (U7) — Cybersécurité des services informatiques, option SISR : protéger les données personnelles, préserver l’identité numérique, sécuriser les équipements et usages, garantir disponibilité, intégrité et confidentialité.</p></div>
+      <details class="fold fold-sub">
+      <summary><span class="lbl-open">Détails techniques ↓</span><span class="lbl-close">Masquer les détails techniques ↑</span></summary>
+      <div class="sit-body">
+      <div class="sit-part"><h4>1 · Environnement technique</h4><p>Journaux Windows (Observateur d’événements) et Linux (journald / syslog) · triade CIA · RGPD · échelle vraisemblance × impact.</p></div>
+      <div class="sit-part"><h4>2 · Outils utilisés</h4><p>Observateur d’événements Windows, journald et syslog sous Linux. Le travail a été réalisé dans les journaux système, pas en ligne de commande.</p></div>
       </div>
-    </details>
+      </details>
+      </div>
+      </details>
   </article>
 </section>
 
@@ -790,7 +811,7 @@ su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
       <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5 17.5 17.5"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></svg>Musculation</span>
       <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14c.2-1 .7-1.7 1.5-2.5A5.5 5.5 0 0 0 7.6 6.4 6 6 0 0 0 9 20a6 6 0 0 0 6-6z"/><path d="M9 18h8"/><path d="M12 22v-4"/></svg>Réflexion</span>
       <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>Brainstorming</span>
-      <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Théorie du complot</span>
+      
       <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>Nouvelles technologies</span>
       <span class="tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></svg>Automobile</span>
     </div>
