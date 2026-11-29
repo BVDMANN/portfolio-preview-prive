@@ -219,6 +219,34 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
   .ticket-thumb img{width:56px}
 }
 /* ---------- Impression ---------- */
+
+/* Deux profondeurs : résumé visible + détails dépliables */
+.sit-summary{padding:14px 22px 0}
+.sit-summary dl{display:grid;grid-template-columns:132px 1fr;gap:5px 14px;margin:0;font-size:15px}
+.sit-summary dt{color:var(--ink);font-weight:700}
+.sit-summary dd{margin:0;color:var(--muted)}
+.sit-diagram{margin:16px 22px 0;border:1px solid var(--line);border-radius:14px;padding:12px 12px 6px;background:#0B0B0B}
+.sit-diagram svg{display:block;width:100%;height:auto}
+details.fold{border-top:1px solid var(--line)}
+.sit details.fold{margin:16px 22px 0}
+.card details.fold{margin:14px 0 0}
+details.fold>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:11px 18px;border-radius:999px;border:1px solid #4a322a;color:var(--peach);background:var(--blue-soft);font-weight:700;font-size:14px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary:hover{background:#3a241c}
+details.fold>summary:focus-visible{outline:2px solid var(--peach);outline-offset:2px}
+details.fold>summary .lbl-close{display:none}
+details.fold[open]>summary .lbl-open{display:none}
+details.fold[open]>summary .lbl-close{display:inline}
+details.fold .sit-body{padding:16px 0 20px}
+pre.cmd{background:#070707;border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;font-size:13px;line-height:1.55;color:#d8d2ce;margin:6px 0 0;white-space:pre-wrap;word-break:break-word}
+pre.cmd code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+table.cfg{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+table.cfg th,table.cfg td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+table.cfg th{color:var(--ink);background:#121212}
+table.cfg td{color:var(--muted)}
+table.cfg td:last-child{color:var(--ink)}
+@media(max-width:700px){.sit-summary dl{grid-template-columns:1fr;gap:2px}.sit-summary dt{margin-top:8px}.sit-summary dt:first-child{margin-top:0}}
+
 @media print{
   *{animation:none !important;transition:none !important}
   .nav,.burger,.mobile-menu,.totop,.skip,.progress,.marquee{display:none !important}
@@ -253,6 +281,14 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
   .lightbox{display:none !important}
   .timeline li.current .year{background:#FDE8DF !important;color:#7A3E2E !important;border:1px solid #EFB5A3 !important}
 }
+
+@media print{
+  details.fold>summary{display:none !important}
+  details.fold .sit-diagram{border-color:#DCE4EF !important}
+  table.cfg th,table.cfg td{border-color:#DCE4EF !important;color:#101828 !important}
+  pre.cmd{border-color:#DCE4EF !important;color:#101828 !important;background:#fff !important}
+}
+
 </style>
 </head>
 <body>
@@ -319,11 +355,14 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
     <h3>Ce que j’ai <span class="accent">fait</span>.</h3>
     <p style="margin-bottom:6px">Stage de première année : <strong>Smile by E&amp;M Conciergerie SARL</strong>, Libreville — service informatique et digitalisation. Du <strong>01/06/2026</strong> au <strong>11/07/2026</strong> : 6 semaines, 35 h par semaine.</p>
     <ul class="sum-list">
-      <li><strong>03 — Numérisation et organisation des documents :</strong> documents papier numérisés et rangés dans des dossiers partagés, sauvegarde régulière — Smile by E&amp;M.</li>
-      <li><strong>04 — Réseau :</strong> LAN isolé sur Proxmox pve1 (VM 234), bridges vmbr0 / vmbr1, pare-feu pfSense.</li>
-      <li><strong>05 — Cybersécurité :</strong> journalisation des postes et serveurs, corrélation des journaux et analyse de risques (U7).</li>
+      <li><strong>01 — Gestion de parc et annuaire :</strong> GLPI 11.0.4 sur Debian 13, annuaire LDAPS, user1 et user2 synchronisés.</li>
+      <li><strong>02 — Réseau :</strong> LAN isolé sur Proxmox pve1 (VM 234), bridges vmbr0 / vmbr1, pare-feu pfSense.</li>
+      <li><strong>03 — Numérisation :</strong> documents papier numérisés et rangés dans des dossiers partagés, sauvegarde régulière — Smile by E&amp;M.</li>
+      <li><strong>04 — Cybersécurité :</strong> journalisation des postes et serveurs, corrélation des journaux et analyse de risques (U7).</li>
     </ul>
     <div class="nums" aria-label="Chiffres clés">
+      <span class="tag blue">GLPI · <span class="count" data-count="442">442</span> tables</span>
+      <span class="tag blue">LDAPS · port <span class="count" data-count="636">636</span></span>
       <span class="tag blue">Proxmox pve1 · VM 234</span>
     </div>
     <p class="note" style="margin-top:14px">Certifications : Cisco — Introduction à la cybersécurité (03/02/2026) et ANSSI — SecNum académie (23/01/2026). <a href="#certifications" data-nav="certifications">Voir la section Certifications</a>.</p>
@@ -388,14 +427,46 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
   </div>
 
   <div class="card">
-    <h3>Missions du stage</h3>
-    <p style="margin-bottom:14px">Quatre missions réalisées pendant le stage, au sein du service informatique et digitalisation.</p>
-    <ul class="facts">
-      <li><span class="k">Mission 01</span><span class="v"><strong>Inventaire du parc informatique.</strong> Lister les postes, écrans, imprimantes et équipements réseau. Étiqueter le matériel. Tenir un tableau de suivi.</span></li>
-      <li><span class="k">Mission 02</span><span class="v"><strong>Support aux utilisateurs.</strong> Répondre aux demandes courantes (messagerie, bureautique, imprimantes, Wi-Fi). Trouver la cause du problème, le résoudre ou le faire remonter. Noter chaque intervention.</span></li>
-      <li><span class="k">Mission 03</span><span class="v"><strong>Sécurisation et documentation du réseau local.</strong> Lister la box, le switch et le Wi-Fi. Renforcer les mots de passe. Rédiger une fiche avec les réglages et les accès du réseau. <span class="note">Situation E5 liée : <a href="#e5" data-nav="e5">05 — Cybersécurité et journalisation</a>.</span></span></li>
-      <li><span class="k">Mission 04</span><span class="v"><strong>Numérisation et organisation des documents.</strong> Numériser les documents papier et les ranger dans des dossiers partagés. Mettre en place une sauvegarde régulière. <span class="note">Situation E5 liée : <a href="#e5" data-nav="e5">03 — Numérisation et organisation des documents</a>.</span></span></li>
-    </ul>
+    <h3>Environnement informatique</h3>
+    <p>Postes, écrans, imprimantes et équipements réseau ; box, switch et Wi-Fi.</p>
+    <p style="margin-top:10px">Quatre missions réalisées pendant le stage : inventaire du parc, support aux utilisateurs, sécurisation du réseau local, numérisation des documents.</p>
+
+    <details class="fold">
+      <summary><span class="lbl-open">Voir les missions ↓</span><span class="lbl-close">Masquer les missions ↑</span></summary>
+      <ul class="facts" style="margin-top:14px">
+        <li><span class="k">Mission 01</span><span class="v"><strong>Inventaire du parc informatique.</strong> Lister les postes, écrans, imprimantes et équipements réseau. Étiqueter le matériel. Tenir un tableau de suivi. <span class="note">Situation E5 liée : <a href="#e5" data-nav="e5">01 — Gestion de parc et annuaire</a>.</span></span></li>
+        <li><span class="k">Mission 02</span><span class="v"><strong>Support aux utilisateurs.</strong> Répondre aux demandes courantes (messagerie, bureautique, imprimantes, Wi-Fi). Trouver la cause du problème, le résoudre ou le faire remonter. Noter chaque intervention. <span class="note">Situation E5 liée : <a href="#e5" data-nav="e5">01 — Gestion de parc et annuaire</a>.</span></span></li>
+        <li><span class="k">Mission 03</span><span class="v"><strong>Sécurisation et documentation du réseau local.</strong> Lister la box, le switch et le Wi-Fi. Renforcer les mots de passe. Rédiger une fiche avec les réglages et les accès du réseau. <span class="note">Situation E5 liée : <a href="#e5" data-nav="e5">04 — Cybersécurité et journalisation</a>.</span></span></li>
+        <li><span class="k">Mission 04</span><span class="v"><strong>Numérisation et organisation des documents.</strong> Numériser les documents papier et les ranger dans des dossiers partagés. Mettre en place une sauvegarde régulière. <span class="note">Situation E5 liée : <a href="#e5" data-nav="e5">03 — Numérisation et organisation des documents</a>.</span></span></li>
+      </ul>
+    </details>
+
+    <details class="fold">
+      <summary><span class="lbl-open">Découvrir l’infrastructure ↓</span><span class="lbl-close">Masquer l’infrastructure ↑</span></summary>
+      <div class="sit-diagram" role="img" aria-label="Schéma : box, switch, postes écrans imprimantes, Wi-Fi" style="margin:14px 0 0">
+        <svg viewBox="0 0 640 92" xmlns="http://www.w3.org/2000/svg" font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+          <defs><marker id="ar5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EFB5A3"/></marker></defs>
+          <rect x="4" y="18" width="120" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="64" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Box</text><text x="64" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">accès internet</text>
+          <line x1="126" y1="46" x2="152" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar5)"/>
+          <rect x="154" y="18" width="120" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="214" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Switch</text><text x="214" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">réseau local</text>
+          <line x1="276" y1="46" x2="302" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar5)"/>
+          <rect x="304" y="18" width="190" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="399" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Postes · Écrans</text><text x="399" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">imprimantes · réseau</text>
+          <line x1="496" y1="46" x2="522" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar5)"/>
+          <rect x="524" y="18" width="112" height="56" rx="10" fill="#2A1D18" stroke="#4a322a"/><text x="580" y="42" text-anchor="middle" fill="#EFB5A3" font-size="13" font-weight="700">Wi-Fi</text><text x="580" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">sans fil</text>
+        </svg>
+      </div>
+      <p style="margin-top:14px">Le réseau local du service : une box pour l’accès internet, un switch pour relier les postes, écrans et imprimantes, et le Wi-Fi. Les mots de passe ont été renforcés et les réglages avec les accès du réseau sont consignés dans une fiche de documentation.</p>
+    </details>
+
+    <details class="fold">
+      <summary><span class="lbl-open">Voir les outils utilisés ↓</span><span class="lbl-close">Masquer les outils ↑</span></summary>
+      <ul class="facts" style="margin-top:14px">
+        <li><span class="k">Support</span><span class="v">Messagerie, bureautique, imprimantes, Wi-Fi.</span></li>
+        <li><span class="k">Parc</span><span class="v">Inventaire des postes, écrans, imprimantes et équipements réseau — <a href="#e5" data-nav="e5">situation 01 (GLPI)</a>.</span></li>
+        <li><span class="k">Documents</span><span class="v">Dossiers partagés et sauvegarde régulière — <a href="#e5" data-nav="e5">situation 03 (numérisation)</a>.</span></li>
+        <li><span class="k">Réseau</span><span class="v">Box, switch, Wi-Fi, mots de passe renforcés, fiche de documentation — <a href="#e5" data-nav="e5">situation 04 (cybersécurité)</a>.</span></li>
+      </ul>
+    </details>
   </div>
 
   <div class="card">
@@ -408,66 +479,217 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
 <!-- ============ 4 · SITUATIONS E5 ============ -->
 <section class="page" id="e5" aria-labelledby="t-e5">
   <p class="eyebrow">03 / Situations E5</p>
-  <h2 id="t-e5">Trois <span class="accent">situations</span> documentées.</h2>
-  <p class="lead">Contexte, objectifs, démarche, résultats et preuves — à partir du stage et des ateliers réalisés en classe.</p>
+  <h2 id="t-e5">Quatre <span class="accent">situations</span> documentées.</h2>
+  <p class="lead">L’essentiel en un coup d’œil, les détails à la demande — à partir du stage, du laboratoire personnel et des ateliers réalisés en classe.</p>
 
+  <!-- Situation 01 : Gestion de parc et annuaire -->
+  <article class="sit">
+    <div class="sit-head">
+      <span class="sit-num">01</span>
+      <div><h3>Gestion de parc et annuaire — GLPI &amp; OpenLDAP</h3><p>Laboratoire personnel · Debian 13 · GLPI 11.0.4 · LDAPS port 636 · Bloc 1 (U5)</p></div>
+    </div>
+    <p class="sit-origin"><strong>Origine :</strong> laboratoire personnel (VM Debian 13, accès Tailscale et SSH par clé) — reproduction du Lab 1 de l’école (domaine ief2i.lan). Compétence mobilisée aussi pendant le stage Smile by E&amp;M (mission 01 — inventaire du parc), documenté dans le rapport de stage.</p>
+    <div class="sit-summary">
+      <dl>
+        <dt>Objectif</dt><dd>Centraliser les identités et gérer le parc depuis une seule plateforme.</dd>
+        <dt>Problématique</dt><dd>Un compte différent dans chaque application, aucun inventaire centralisé.</dd>
+        <dt>Technologie</dt><dd>GLPI 11.0.4 + OpenLDAP (LDAPS, port 636).</dd>
+        <dt>Résultat</dt><dd>442 tables, user1 et user2 importés et synchronisés, GLPI accessible en localhost et via Tailscale.</dd>
+      </dl>
+    </div>
+    <div class="sit-diagram" role="img" aria-label="Schéma : VM Debian 13, annuaire OpenLDAP LDAPS avec user1 et user2, GLPI 11.0.4 avec 442 tables">
+      <svg viewBox="0 0 640 92" xmlns="http://www.w3.org/2000/svg" font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EFB5A3"/></marker></defs>
+        <rect x="4" y="18" width="170" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="89" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">VM Debian 13</text><text x="89" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">laboratoire personnel</text>
+        <line x1="176" y1="46" x2="206" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar1)"/>
+        <rect x="208" y="18" width="200" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="308" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">OpenLDAP · LDAPS 636</text><text x="308" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">user1 · user2 · glpisync</text>
+        <line x1="410" y1="46" x2="440" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar1)"/>
+        <rect x="442" y="18" width="194" height="56" rx="10" fill="#2A1D18" stroke="#4a322a"/><text x="539" y="42" text-anchor="middle" fill="#EFB5A3" font-size="13" font-weight="700">GLPI 11.0.4</text><text x="539" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">parc · 442 tables</text>
+      </svg>
+    </div>
+    <details class="fold">
+      <summary><span class="lbl-open">Voir la réalisation ↓</span><span class="lbl-close">Masquer les détails ↑</span></summary>
+      <div class="sit-body">
+        <div class="sit-part"><h4>1 · Contexte technique</h4><p>Mise en service de GLPI 11.0.4 sur la VM Debian 13 du laboratoire personnel, avant la mise en place de l’annuaire LDAP. La VM est accessible via Tailscale et en SSH par clé. Le travail reproduit le Lab 1 de l’école (domaine ief2i.lan), sans accès au Proxmox de l’école.</p></div>
+        <div class="sit-part"><h4>2 · Machines et équipements</h4><p>VM Debian 13 (trixie) · GLPI 11.0.4 · Apache · MariaDB · PHP 8.4 · OpenLDAP (slapd) · certificat auto-signé LDAPS.</p></div>
+        <div class="sit-part"><h4>3 · Configuration réalisée</h4>
+          <table class="cfg">
+            <tr><th>Réglage</th><th>Valeur</th></tr>
+            <tr><td>Serveur GLPI</td><td>ldaps://127.0.0.1 — port 636</td></tr>
+            <tr><td>Base DN</td><td>dc=ief2i,dc=lan</td></tr>
+            <tr><td>Compte de connexion</td><td>cn=glpisync,ou=synch,dc=ief2i,dc=lan</td></tr>
+            <tr><td>Champ de login</td><td>uid</td></tr>
+            <tr><td>Champ de synchronisation</td><td>entryuuid (en minuscules)</td></tr>
+            <tr><td>Utiliser le DN</td><td>oui</td></tr>
+            <tr><td>Utiliser TLS</td><td>non (TLS déjà actif via ldaps://)</td></tr>
+            <tr><td>Base GLPI</td><td>db25_glpi — 442 tables</td></tr>
+            <tr><td>Compte GLPI</td><td>glpi_adm</td></tr>
+          </table>
+        </div>
+        <div class="sit-part"><h4>4 · Étapes essentielles</h4><p>1 — Installation de GLPI en console : vérification Apache / MariaDB / PHP 8.4, ajout de 2 extensions PHP, création de la base db25_glpi et de l’utilisateur glpi_adm, suppression du fichier d’installation. 2 — Installation d’OpenLDAP et création des OU synch et glpi-users, du compte glpisync et des utilisateurs user1 / user2. 3 — Activation de LDAPS (port 636, certificat auto-signé). 4 — Déclaration de l’annuaire dans GLPI. 5 — Import de user1 et user2. 6 — Test de synchronisation.</p></div>
+        <div class="sit-part"><h4>5 · Commandes utiles</h4>
+          <pre class="cmd"><code># Lire la base de l’annuaire
+ldapsearch -x -H ldap://localhost -b dc=ief2i,dc=lan \
+  -D "cn=admin,dc=ief2i,dc=lan" -w "MOT_DE_PASSE_ADMIN" -LLL dn
 
+# Hacher un mot de passe pour le LDIF
+slappasswd -s "MOT_DE_PASSE"
 
+# Importer les OU et les comptes
+ldapadd -x -H ldap://localhost -D "cn=admin,dc=ief2i,dc=lan" \
+  -w "MOT_DE_PASSE_ADMIN" -f /tmp/lab-ief2i.ldif
+
+# Vérifier l’accès LDAPS avec le compte de service
+ldapsearch -x -H ldaps://127.0.0.1 \
+  -D "cn=glpisync,ou=synch,dc=ief2i,dc=lan" -w "MOT_DE_PASSE_GLPISYNC" \
+  -b ou=glpi-users,dc=ief2i,dc=lan -LLL dn uid
+
+# Importer user1 et user2 dans GLPI
+su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
+  ldap:synchronize_users -c -s 1 -f '(|(uid=user1)(uid=user2))' -n"
+
+# Resynchroniser user1 après une modification dans l’annuaire
+su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
+  ldap:synchronize_users -u -s 1 -f '(uid=user1)' -n"</code></pre>
+        </div>
+        <div class="sit-part"><h4>6 · Difficultés et solutions</h4><p>Base existante mais vide, utilisateur sans mot de passe utilisable — résolu sans réinstaller la VM. Certificat LDAPS : le nom ne correspond pas car localhost résout en IPv6 (::1) — ajouter IP:::1 dans les SAN du certificat et le régénérer. Import GLPI « Aucun utilisateur trouvé » alors que l’annuaire répond — champ de synchronisation écrit entryUUID au lieu de entryuuid (minuscules). GLPI ne se connecte pas en LDAPS — serveur saisi sans le préfixe ldaps:// (serveur = ldaps://127.0.0.1, port 636). Erreur 80 au paramétrage TLS — slapd n’a pas encore le groupe ssl-cert : redémarrer slapd puis refaire le ldapmodify.</p></div>
+        <div class="sit-part"><h4>7 · Côté école (TP AB1) — en cours</h4><p>GLPI 11.0.4 installé sur la VM 148 (Debian 13) : base créée, première connexion fonctionnelle, annuaire « Active Directory IEF2I » enregistré. Contrôleur de domaine SRV-DC construit (VM 443, Windows Server 2025, domaine ief2i.lan, 172.16.1.1, OU synch et glpi-users, comptes glpisync, user1, user2). Liaison GLPI ↔ annuaire en cours : le test échoue encore (erreur 8) — la piste est la configuration enregistrée dans GLPI, pas le serveur.</p></div>
+        <div class="sit-part"><h4>8 · Preuves disponibles</h4><p>Base db25_glpi (442 tables) ; GLPI accessible en localhost et via Tailscale ; user1 et user2 importés ; synchronisation validée par le test du téléphone (0100000001 → 0600000001, fiche GLPI mise à jour). Preuve : capture de l’interface GLPI, capture d’une requête ldapsearch et de la fiche GLPI de user1.</p></div>
+        <div class="sit-part"><h4>9 · Résultats et bilan</h4><p>GLPI fonctionnel et sécurisé, annuaire centralisé, import puis synchronisation validés. L’annuaire est la source de vérité des identités, GLPI vient y chercher les utilisateurs, et la synchronisation garantit que les deux restent cohérents dans le temps. L’import crée les comptes, la synchronisation les met à jour : deux actions différentes, dans deux menus différents de GLPI.</p></div>
+        <div class="sit-part"><h4>10 · Ma démonstration</h4><p>À montrer au jury : le tableau de bord GLPI et le parc, une requête ldapsearch qui liste user1 et user2, la fiche GLPI de user1 après le test de synchronisation. Vérification : la base compte 442 tables ; le téléphone modifié dans l’annuaire apparaît dans la fiche GLPI après resynchronisation.</p></div>
+        <div class="sit-part"><h4>11 · Compétences mobilisées</h4><p>Bloc 1 (U5) — Support et mise à disposition de services informatiques : <strong>B1.1</strong> Gérer le patrimoine informatique ; <strong>B1.2</strong> Répondre aux incidents et aux demandes d’assistance et d’évolution ; <strong>B1.5</strong> Mettre à disposition des utilisateurs un service informatique.</p></div>
+      </div>
+    </details>
+  </article>
+
+  <!-- Situation 02 : Infrastructure réseau virtualisée -->
+  <article class="sit">
+    <div class="sit-head">
+      <span class="sit-num">02</span>
+      <div><h3>Infrastructure réseau virtualisée — Proxmox</h3><p>Atelier en classe (U6) · Proxmox pve1 · VM 234 · pfSense · Bloc 2 (U6)</p></div>
+    </div>
+    <p class="sit-origin"><strong>Origine :</strong> atelier en classe — travaux pratiques d’administration réseau (U6), sur le Proxmox de l’école.</p>
+    <div class="sit-summary">
+      <dl>
+        <dt>Objectif</dt><dd>Isoler un LAN de laboratoire sur le Proxmox de l’école.</dd>
+        <dt>Problématique</dt><dd>Travailler sur un réseau isolé sans toucher aux ressources des autres étudiants.</dd>
+        <dt>Technologie</dt><dd>Proxmox VE (pve1), Linux Bridge, pfSense.</dd>
+        <dt>Résultat</dt><dd>VM visibles dans le pool, bridges identifiés, clones rattachés au bridge interne, pare-feu configuré.</dd>
+      </dl>
+    </div>
+    <div class="sit-diagram" role="img" aria-label="Schéma : serveur Proxmox pve1, bridges vmbr0 externe et vmbr1 interne, clones AD et GLPI, pare-feu pfSense">
+      <svg viewBox="0 0 640 92" xmlns="http://www.w3.org/2000/svg" font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EFB5A3"/></marker></defs>
+        <rect x="4" y="18" width="130" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="69" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Proxmox pve1</text><text x="69" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">VM 234</text>
+        <line x1="136" y1="46" x2="162" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar2)"/>
+        <rect x="164" y="18" width="170" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="249" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">vmbr0 · vmbr1</text><text x="249" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">externe · interne</text>
+        <line x1="336" y1="46" x2="362" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar2)"/>
+        <rect x="364" y="18" width="130" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="429" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Clones AD &amp; GLPI</text><text x="429" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">bridge interne</text>
+        <line x1="496" y1="46" x2="522" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar2)"/>
+        <rect x="524" y="18" width="112" height="56" rx="10" fill="#2A1D18" stroke="#4a322a"/><text x="580" y="42" text-anchor="middle" fill="#EFB5A3" font-size="13" font-weight="700">pfSense</text><text x="580" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">WAN / LAN / OPT</text>
+      </svg>
+    </div>
+    <details class="fold">
+      <summary><span class="lbl-open">Voir la réalisation ↓</span><span class="lbl-close">Masquer les détails ↑</span></summary>
+      <div class="sit-body">
+        <div class="sit-part"><h4>1 · Contexte technique</h4><p>Travaux pratiques — administration réseau : construire le réseau du laboratoire sur le Proxmox de l’école (serveur pve1, VM 234), sans toucher aux ressources des autres étudiants.</p></div>
+        <div class="sit-part"><h4>2 · Machines et équipements</h4><p>Proxmox VE (<strong>pve1</strong>) · Linux Bridge (vmbr0 externe, vmbr1 interne) · pfSense (WAN / LAN / OPT) · clones AD &amp; GLPI · domaine ief2i.lan · DC 172.16.1.1.</p></div>
+        <div class="sit-part"><h4>3 · Configuration réalisée</h4><p>Bridge interne vmbr1 (sans IP ni passerelle) ; bridge externe vmbr0 ; clones complets des templates AD et GLPI branchés sur le bridge interne ; pare-feu pfSense configuré (WAN / LAN / OPT).</p></div>
+        <div class="sit-part"><h4>4 · Étapes essentielles</h4><p>Repérage des VM et templates du pool ; identification des bridges (externe / interne) ; clonage complet des templates AD et GLPI ; branchement des clones sur le bridge interne ; configuration pfSense.</p></div>
+        <div class="sit-part"><h4>5 · Outils utilisés</h4><p>Interface web Proxmox (pool, VM, bridges, clones) et interface pfSense. Le travail a été réalisé dans les interfaces web, pas en ligne de commande.</p></div>
+        <div class="sit-part"><h4>6 · Difficultés et limites</h4><p>La création d’un bridge est réservée à l’admin : c’est une limite de mes droits, identifiée sans être dépassée. Le réseau reste isolé : les clones ne communiquent que sur le bridge interne.</p></div>
+        <div class="sit-part"><h4>7 · Preuves disponibles</h4><p>Plan réseau du lab (bridges, WAN / LAN / OPT). Preuve : capture de l’interface Proxmox (pool, VM 234, bridges vmbr0 / vmbr1).</p></div>
+        <div class="sit-part"><h4>8 · Résultats et bilan</h4><p>VM visibles dans le pool, bridges identifiés (externe / interne), clones rattachés au bridge interne. La création d’un bridge est réservée à l’admin.</p></div>
+        <div class="sit-part"><h4>9 · Ma démonstration</h4><p>À montrer au jury : le pool Proxmox (VM 234), les bridges vmbr0 (externe) et vmbr1 (interne), les clones AD et GLPI rattachés au bridge interne, et la configuration pfSense. Vérification : VM visibles dans le pool, bridges identifiés ; la création d’un bridge est réservée à l’admin.</p></div>
+        <div class="sit-part"><h4>10 · Compétences mobilisées</h4><p>Bloc 2 (U6) — Administration des systèmes et des réseaux, option SISR : concevoir une infrastructure réseau ; installer, tester et déployer ; exploiter, dépanner et superviser.</p></div>
+      </div>
+    </details>
+  </article>
+
+  <!-- Situation 03 : Numérisation -->
   <article class="sit">
     <div class="sit-head">
       <span class="sit-num">03</span>
       <div><h3>Numérisation et organisation des documents — Smile by E&amp;M</h3><p>Stage de première année · Smile by E&amp;M Conciergerie SARL, Libreville · Bloc 1 (U5) — B1.5</p></div>
     </div>
     <p class="sit-origin"><strong>Origine :</strong> stage de première année — mission 04 du stage Smile by E&amp;M, du 01/06 au 11/07/2026. Cette mission est décrite dans le rapport de stage.</p>
-    <div class="sit-body">
-      <div class="sit-part"><h4>1 · Contexte</h4><p>Mission 04 du stage de première année chez Smile by E&amp;M Conciergerie SARL, à Libreville. Le stage a duré 6 semaines, du 01/06/2026 au 11/07/2026, à 35 heures par semaine. Le travail : numériser et organiser les documents du service.</p></div>
-      <div class="sit-part"><h4>2 · Objectif</h4><p>Numériser et ranger les documents papier dans des dossiers partagés. Mettre en place une sauvegarde régulière.</p></div>
-      <div class="sit-part"><h4>3 · Environnement technique</h4><p>Service informatique et digitalisation de Smile by E&amp;M Conciergerie SARL (Libreville) · documents papier · dossiers partagés · sauvegarde régulière.</p></div>
-      <div class="sit-part"><h4>4 · Travail réalisé</h4><p>Documents papier numérisés. Classement dans des dossiers partagés. Sauvegarde régulière mise en place.</p></div>
-      <div class="sit-part"><h4>5 · Résultats et vérifications</h4><p>Les documents sont numérisés et rangés dans les dossiers partagés. La sauvegarde régulière est en place.</p></div>
-      <div class="sit-part"><h4>6 · Compétences mobilisées</h4><p>Bloc 1 (U5) — Support et mise à disposition de services informatiques : <strong>B1.5</strong> Mettre à disposition des utilisateurs un service informatique.</p></div>
-      <div class="sit-part"><h4>7 · Preuves disponibles</h4><p>Dossiers partagés et documents numérisés. Preuve : capture des dossiers partagés et d’un document numérisé.</p></div>
-      <div class="sit-part"><h4>8 · Ma démonstration</h4><p>À montrer au jury : un document papier numérisé, son classement dans les dossiers partagés, et la sauvegarde régulière en place. Vérification : les documents sont retrouvés dans les dossiers partagés ; la sauvegarde est active.</p></div>
+    <div class="sit-summary">
+      <dl>
+        <dt>Objectif</dt><dd>Numériser et ranger les documents papier dans des dossiers partagés, avec une sauvegarde régulière.</dd>
+        <dt>Problématique</dt><dd>Les documents du service sont sur papier : il faut les numériser et les organiser pour les retrouver facilement.</dd>
+        <dt>Technologie</dt><dd>Numérisation + dossiers partagés.</dd>
+        <dt>Résultat</dt><dd>Documents numérisés et rangés, sauvegarde régulière en place.</dd>
+      </dl>
     </div>
+    <div class="sit-diagram" role="img" aria-label="Schéma : documents papier, numérisation, dossiers partagés, sauvegarde régulière">
+      <svg viewBox="0 0 640 92" xmlns="http://www.w3.org/2000/svg" font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+        <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EFB5A3"/></marker></defs>
+        <rect x="4" y="18" width="140" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="74" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Documents papier</text><text x="74" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">service informatique</text>
+        <line x1="146" y1="46" x2="172" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar3)"/>
+        <rect x="174" y="18" width="130" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="239" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Numérisation</text><text x="239" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">documents du service</text>
+        <line x1="306" y1="46" x2="332" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar3)"/>
+        <rect x="334" y="18" width="150" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="409" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Dossiers partagés</text><text x="409" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">classement</text>
+        <line x1="486" y1="46" x2="512" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar3)"/>
+        <rect x="514" y="18" width="122" height="56" rx="10" fill="#2A1D18" stroke="#4a322a"/><text x="575" y="42" text-anchor="middle" fill="#EFB5A3" font-size="13" font-weight="700">Sauvegarde</text><text x="575" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">régulière</text>
+      </svg>
+    </div>
+    <details class="fold">
+      <summary><span class="lbl-open">Voir la réalisation ↓</span><span class="lbl-close">Masquer les détails ↑</span></summary>
+      <div class="sit-body">
+        <div class="sit-part"><h4>1 · Contexte technique</h4><p>Mission 04 du stage de première année chez Smile by E&amp;M Conciergerie SARL, à Libreville. Le stage a duré 6 semaines, du 01/06/2026 au 11/07/2026, à 35 heures par semaine. Le travail : numériser et organiser les documents du service.</p></div>
+        <div class="sit-part"><h4>2 · Environnement technique</h4><p>Service informatique et digitalisation de Smile by E&amp;M Conciergerie SARL (Libreville) · documents papier · dossiers partagés · sauvegarde régulière.</p></div>
+        <div class="sit-part"><h4>3 · Étapes essentielles</h4><p>Documents papier numérisés. Classement dans des dossiers partagés. Sauvegarde régulière mise en place.</p></div>
+        <div class="sit-part"><h4>4 · Résultats et bilan</h4><p>Les documents sont numérisés et rangés dans les dossiers partagés. La sauvegarde régulière est en place.</p></div>
+        <div class="sit-part"><h4>5 · Preuves disponibles</h4><p>Dossiers partagés et documents numérisés. Preuve : capture des dossiers partagés et d’un document numérisé.</p></div>
+        <div class="sit-part"><h4>6 · Ma démonstration</h4><p>À montrer au jury : un document papier numérisé, son classement dans les dossiers partagés, et la sauvegarde régulière en place. Vérification : les documents sont retrouvés dans les dossiers partagés ; la sauvegarde est active.</p></div>
+        <div class="sit-part"><h4>7 · Compétences mobilisées</h4><p>Bloc 1 (U5) — Support et mise à disposition de services informatiques : <strong>B1.5</strong> Mettre à disposition des utilisateurs un service informatique.</p></div>
+      </div>
+    </details>
   </article>
 
+  <!-- Situation 04 : Cybersécurité et journalisation -->
   <article class="sit">
     <div class="sit-head">
       <span class="sit-num">04</span>
-      <div><h3>Infrastructure réseau — VLAN / Proxmox</h3><p>Serveur Proxmox pve1 · VM 234 · réseau inter-VLAN · Bloc 2 (U6)</p></div>
-    </div>
-    <p class="sit-origin"><strong>Origine :</strong> atelier en classe — travaux pratiques d’administration réseau (U6), sur le Proxmox de l’école.</p>
-    <div class="sit-body">
-      <div class="sit-part"><h4>1 · Contexte</h4><p>Travaux pratiques — administration réseau : construire le réseau du laboratoire sur le Proxmox de l’école (serveur pve1, VM 234), sans toucher aux ressources des autres étudiants.</p></div>
-      <div class="sit-part"><h4>2 · Objectif</h4><p>Isoler un LAN de laboratoire : un bridge interne pour les VM, un bridge externe pour la sortie, un pare-feu pfSense entre les deux.</p></div>
-      <div class="sit-part"><h4>3 · Environnement technique</h4><p>Proxmox VE (<strong>pve1</strong>) · Linux Bridge (vmbr0 externe, vmbr1 interne) · pfSense (WAN / LAN / OPT) · clones AD &amp; GLPI · domaine ief2i.lan · DC 172.16.1.1.</p></div>
-      <div class="sit-part"><h4>4 · Travail réalisé</h4><p>Repérage des VM et templates du pool, création du bridge interne (sans IP ni passerelle), clonage complet des templates AD et GLPI, branchement des clones sur le bridge interne, configuration pfSense.</p></div>
-      <div class="sit-part"><h4>5 · Résultats et vérifications</h4><p>VM visibles dans le pool, bridges identifiés (externe / interne), clones rattachés au bridge interne. La création d’un bridge est réservée à l’admin.</p></div>
-      <div class="sit-part"><h4>6 · Compétences mobilisées</h4><p>Bloc 2 (U6) — Administration des systèmes et des réseaux, option SISR : concevoir une infrastructure réseau ; installer, tester et déployer ; exploiter, dépanner et superviser.</p></div>
-      <div class="sit-part"><h4>7 · Preuves disponibles</h4><p>Plan réseau du lab (bridges, WAN / LAN / OPT). Preuve : capture de l’interface Proxmox (pool, VM 234, bridges vmbr0 / vmbr1).</p></div>
-      <div class="sit-part"><h4>8 · Ma démonstration</h4><p>À montrer au jury : le pool Proxmox (VM 234), les bridges vmbr0 (externe) et vmbr1 (interne), les clones AD et GLPI rattachés au bridge interne, et la configuration pfSense. Vérification : VM visibles dans le pool, bridges identifiés ; la création d’un bridge est réservée à l’admin.</p></div>
-    </div>
-  </article>
-
-  <article class="sit">
-    <div class="sit-head">
-      <span class="sit-num">05</span>
       <div><h3>Cybersécurité et journalisation</h3><p>U7 · protection et traçabilité · Bloc 3 (U7)</p></div>
     </div>
     <p class="sit-origin"><strong>Origine :</strong> atelier en classe — travaux pratiques de cybersécurité (U7), après la mise en place du réseau isolé. Compétence mobilisée aussi pendant le stage Smile by E&amp;M (mission 03 — sécurisation du réseau local), documenté dans le rapport de stage.</p>
-    <div class="sit-body">
-      <div class="sit-part"><h4>1 · Contexte</h4><p>Travaux pratiques — cybersécurité (U7) : exploiter les journaux du laboratoire et raisonner sur les risques, après la mise en place du réseau isolé (TP journalisation du 27/10).</p></div>
-      <div class="sit-part"><h4>2 · Objectif</h4><p>Tracer les événements, diagnostiquer à partir des journaux, et évaluer les risques avant de choisir des mesures.</p></div>
-      <div class="sit-part"><h4>3 · Environnement technique</h4><p>Journaux Windows (Observateur d’événements) et Linux (journald / syslog) · triade CIA · RGPD · échelle vraisemblance × impact.</p></div>
-      <div class="sit-part"><h4>4 · Travail réalisé</h4><p>Collecte et lecture des journaux (poste, serveur, annuaire), corrélation avec l’heure de l’incident, analyse de risques : actif → menace → vulnérabilité → scénario → traitement et risque résiduel.</p></div>
-      <div class="sit-part"><h4>5 · Résultats et vérifications</h4><p>Méthode appliquée : un incident se diagnostique en comparant les journaux des différentes sources ; le niveau de risque est justifié par une échelle documentée.</p></div>
-      <div class="sit-part"><h4>6 · Compétences mobilisées</h4><p>Bloc 3 (U7) — Cybersécurité des services informatiques, option SISR : protéger les données personnelles, préserver l’identité numérique, sécuriser les équipements et usages, garantir disponibilité, intégrité et confidentialité.</p></div>
-      <div class="sit-part"><h4>7 · Preuves disponibles</h4><p>Grille d’analyse de risques et méthode de corrélation des journaux. Preuve : extraits de journaux et grille d’analyse de risques.</p></div>
-      <div class="sit-part"><h4>8 · Ma démonstration</h4><p>À montrer au jury : les journaux collectés (poste, serveur, annuaire), leur corrélation avec l’heure de l’incident, et la grille d’analyse de risques (actif → menace → vulnérabilité → scénario → traitement → risque résiduel). Vérification : le diagnostic s’appuie sur la comparaison des journaux ; le niveau de risque est justifié par une échelle documentée.</p></div>
+    <div class="sit-summary">
+      <dl>
+        <dt>Objectif</dt><dd>Tracer les événements, diagnostiquer à partir des journaux, et évaluer les risques avant de choisir des mesures.</dd>
+        <dt>Problématique</dt><dd>Comprendre un incident à partir de traces dispersées sur plusieurs sources.</dd>
+        <dt>Technologie</dt><dd>Journaux Windows et Linux, analyse de risques.</dd>
+        <dt>Résultat</dt><dd>Diagnostic par comparaison des journaux, niveau de risque justifié par une échelle documentée.</dd>
+      </dl>
     </div>
+    <div class="sit-diagram" role="img" aria-label="Schéma : poste, serveur et annuaire, journaux, corrélation, analyse de risques">
+      <svg viewBox="0 0 640 92" xmlns="http://www.w3.org/2000/svg" font-family="Inter,ui-sans-serif,system-ui,sans-serif">
+        <defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EFB5A3"/></marker></defs>
+        <rect x="4" y="18" width="160" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="84" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Poste · Serveur</text><text x="84" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">+ annuaire</text>
+        <line x1="166" y1="46" x2="192" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar4)"/>
+        <rect x="194" y="18" width="120" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="254" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Journaux</text><text x="254" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">Windows · Linux</text>
+        <line x1="316" y1="46" x2="342" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar4)"/>
+        <rect x="344" y="18" width="130" height="56" rx="10" fill="#121212" stroke="#212121"/><text x="409" y="42" text-anchor="middle" fill="#EDEDED" font-size="13" font-weight="700">Corrélation</text><text x="409" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">heure de l’incident</text>
+        <line x1="476" y1="46" x2="502" y2="46" stroke="#EFB5A3" stroke-width="1.6" marker-end="url(#ar4)"/>
+        <rect x="504" y="18" width="132" height="56" rx="10" fill="#2A1D18" stroke="#4a322a"/><text x="570" y="42" text-anchor="middle" fill="#EFB5A3" font-size="13" font-weight="700">Analyse de risques</text><text x="570" y="60" text-anchor="middle" fill="#8A8A8A" font-size="11">échelle documentée</text>
+      </svg>
+    </div>
+    <details class="fold">
+      <summary><span class="lbl-open">Voir la réalisation ↓</span><span class="lbl-close">Masquer les détails ↑</span></summary>
+      <div class="sit-body">
+        <div class="sit-part"><h4>1 · Contexte technique</h4><p>Travaux pratiques — cybersécurité (U7) : exploiter les journaux du laboratoire et raisonner sur les risques, après la mise en place du réseau isolé (TP journalisation du 27/10).</p></div>
+        <div class="sit-part"><h4>2 · Environnement technique</h4><p>Journaux Windows (Observateur d’événements) et Linux (journald / syslog) · triade CIA · RGPD · échelle vraisemblance × impact.</p></div>
+        <div class="sit-part"><h4>3 · Étapes essentielles</h4><p>Collecte et lecture des journaux (poste, serveur, annuaire), corrélation avec l’heure de l’incident, analyse de risques : actif → menace → vulnérabilité → scénario → traitement et risque résiduel.</p></div>
+        <div class="sit-part"><h4>4 · Outils utilisés</h4><p>Observateur d’événements Windows, journald et syslog sous Linux. Le travail a été réalisé dans les journaux système, pas en ligne de commande.</p></div>
+        <div class="sit-part"><h4>5 · Résultats et bilan</h4><p>Méthode appliquée : un incident se diagnostique en comparant les journaux des différentes sources ; le niveau de risque est justifié par une échelle documentée.</p></div>
+        <div class="sit-part"><h4>6 · Preuves disponibles</h4><p>Grille d’analyse de risques et méthode de corrélation des journaux. Preuve : extraits de journaux et grille d’analyse de risques.</p></div>
+        <div class="sit-part"><h4>7 · Ma démonstration</h4><p>À montrer au jury : les journaux collectés (poste, serveur, annuaire), leur corrélation avec l’heure de l’incident, et la grille d’analyse de risques (actif → menace → vulnérabilité → scénario → traitement → risque résiduel). Vérification : le diagnostic s’appuie sur la comparaison des journaux ; le niveau de risque est justifié par une échelle documentée.</p></div>
+        <div class="sit-part"><h4>8 · Compétences mobilisées</h4><p>Bloc 3 (U7) — Cybersécurité des services informatiques, option SISR : protéger les données personnelles, préserver l’identité numérique, sécuriser les équipements et usages, garantir disponibilité, intégrité et confidentialité.</p></div>
+      </div>
+    </details>
   </article>
-
 </section>
+
 <!-- ============ 5 · COMPÉTENCES ============ -->
 <section class="page" id="competences" aria-labelledby="t-competences">
   <p class="eyebrow">04 / Compétences</p>
@@ -483,7 +705,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
         <li><span class="tag">GLPI</span></li>
         <li><span class="tag">OpenLDAP</span></li>
       </ul>
-      <p class="note">À voir en situation <a href="#e5">04 — Infrastructure réseau (Proxmox)</a>.</p>
+      <p class="note">À voir en situations <a href="#e5">01 — Gestion de parc et annuaire (GLPI, OpenLDAP)</a> et <a href="#e5">02 — Infrastructure réseau (Proxmox)</a>.</p>
     </div>
     <div class="card skill-card">
       <h3>Réseaux &amp; Infrastructure</h3>
@@ -493,7 +715,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
         <li><span class="tag">vSwitch</span></li>
         <li><span class="tag">Administration réseau</span></li>
       </ul>
-      <p class="note">À voir en situation <a href="#e5">04 — Infrastructure réseau (VLAN / Proxmox)</a>.</p>
+      <p class="note">À voir en situation <a href="#e5">02 — Infrastructure réseau (VLAN / Proxmox)</a>.</p>
     </div>
     <div class="card skill-card">
       <h3>Support &amp; Cybersécurité</h3>
@@ -503,7 +725,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
         <li><span class="tag">Analyse des risques</span></li>
         <li><span class="tag">RGPD</span></li>
       </ul>
-      <p class="note">À voir en situations <a href="#e5">03 — Numérisation</a> et <a href="#e5">05 — Cybersécurité et journalisation</a>.</p>
+      <p class="note">À voir en situations <a href="#e5">03 — Numérisation</a> et <a href="#e5">04 — Cybersécurité et journalisation</a>.</p>
     </div>
   </div>
 </section>
@@ -622,7 +844,7 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
 <script>
 (function(){
   "use strict";
-  var SECTIONS = ["accueil","parcours","experience","competences","certifications","e5","projets"];
+  var SECTIONS = ["accueil","parcours","experience","e5","competences","certifications","projets"];
   var navButtons = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
   var burger = document.getElementById("burger");
   var mobileMenu = document.getElementById("mobileMenu");
@@ -794,6 +1016,20 @@ footer{border-top:1px solid var(--line);padding:22px 20px 28px;text-align:center
   /* Section initiale : ancre de l'URL si valide, sinon Accueil (le navigateur saute nativement vers l'ancre) */
   var initial = (location.hash || "").replace("#","");
   setActive(SECTIONS.indexOf(initial) === -1 ? "accueil" : initial);
+
+  /* Impression : ouvrir tous les détails dépliables pour que le contenu complet s'imprime */
+  window.addEventListener("beforeprint", function(){
+    Array.prototype.slice.call(document.querySelectorAll("details.fold")).forEach(function(d){
+      d.setAttribute("data-was-open", d.open ? "1" : "");
+      d.open = true;
+    });
+  });
+  window.addEventListener("afterprint", function(){
+    Array.prototype.slice.call(document.querySelectorAll("details.fold")).forEach(function(d){
+      if(!d.getAttribute("data-was-open")){ d.open = false; }
+      d.removeAttribute("data-was-open");
+    });
+  });
 })();
 </script>
 </body>
