@@ -312,6 +312,7 @@ table.cfg td:last-child{color:var(--ink)}
       <a href="#experience" data-nav="experience">Expérience</a><a href="#e5" data-nav="e5">Situations E5</a>
       <a href="#competences" data-nav="competences">Compétences</a>
       <a href="#certifications" data-nav="certifications">Certifications</a>
+      <a href="#veille" data-nav="veille">Veille technologique</a>
       
       <a href="#projets" data-nav="projets">Projets &amp; Contact</a>
     </nav>
@@ -323,6 +324,7 @@ table.cfg td:last-child{color:var(--ink)}
     <a href="#experience" data-nav="experience">Expérience</a><a href="#e5" data-nav="e5">Situations E5</a>
     <a href="#competences" data-nav="competences">Compétences</a>
     <a href="#certifications" data-nav="certifications">Certifications</a>
+    <a href="#veille" data-nav="veille">Veille technologique</a>
     
     <a href="#projets" data-nav="projets">Projets &amp; Contact</a>
   </nav>
@@ -770,9 +772,55 @@ su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
 </section>
 
 
-<!-- ============ 7 · PROJETS & CONTACT ============ -->
+<!-- ============ 7 · VEILLE TECHNOLOGIQUE — E6 ============ -->
+<section class="page" id="veille" aria-labelledby="t-veille">
+  <p class="eyebrow">06 / Veille technologique — E6</p>
+  <h2 id="t-veille">Suivre les menaces pour <span class="accent">mieux protéger</span>.</h2>
+  <p class="lead">Thème suivi : la cybersécurité des infrastructures — journalisation, détection et réponse aux incidents. Question suivie : comment détecter et corriger vite, quand l'outil qui protège devient lui-même la cible ?</p>
+
+  <div class="grid-3">
+    <div class="card skill-card">
+      <h3>Sources</h3>
+      <p>Alertes et avis du CERT-FR (ANSSI), bulletins de sécurité des éditeurs, guides de l'ANSSI.</p>
+    </div>
+    <div class="card skill-card">
+      <h3>Méthode</h3>
+      <p>Chaque avis est noté : produit concerné, criticité, correctif disponible. Les avis critiques sont reliés à ma pratique — journalisation, postes, dépendances.</p>
+    </div>
+    <div class="card skill-card">
+      <h3>Blocs du référentiel</h3>
+      <p>Organiser son développement professionnel · Cybersécurité des services informatiques · Administration des systèmes et des réseaux. Situations liées : 01, 02 et 04.</p>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card skill-card">
+      <p class="ticket-eyebrow">19/11/2026 · CERT-FR — AVI-1578</p>
+      <h3>Elastic : Elasticsearch et Logstash vulnérables</h3>
+      <p>Exécution de code à distance (CVE-2026-114938). Ce que j'en retiens : les outils qui centralisent les logs sont eux-mêmes une cible — patcher la chaîne de journalisation d'abord, sinon la détection tombe avec l'outil.</p>
+    </div>
+    <div class="card skill-card">
+      <p class="ticket-eyebrow">24/11/2026 · CERT-FR — AVI-1608</p>
+      <h3>Chrome : faille critique, correctif à appliquer</h3>
+      <p>Faille critique (CVE-2026-134401, CVSS 9,6), correctif 158.0.8127.88. Ce que j'en retiens : un poste non patché reste une porte d'entrée — la mise à jour des postes fait partie de la sécurité, pas seulement des serveurs.</p>
+    </div>
+    <div class="card skill-card">
+      <p class="ticket-eyebrow">06/11/2026 · CERT-FR — AVI-1477</p>
+      <h3>Mitel : une faille venue d'une bibliothèque</h3>
+      <p>Exécution de code via la bibliothèque Brotli (CVE-2026-111497, CVSS 8,1), surnommée « node2shell ». Ce que j'en retiens : une faille peut venir d'une dépendance embarquée, pas du produit lui-même — inventorier aussi les dépendances.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Ce que la veille montre</h3>
+    <p>Les failles n'arrivent pas que par les serveurs — elles passent par les postes, les outils de supervision et les bibliothèques embarquées. D'où ma méthode : journaliser, patcher vite, inventorier les dépendances. C'est ce que j'applique dans la situation 04 (cybersécurité et journalisation).</p>
+  </div>
+  <p class="note">Autres sujets suivis : ITSM et GLPI, virtualisation et Proxmox.</p>
+</section>
+
+<!-- ============ 8 · PROJETS & CONTACT ============ -->
 <section class="page" id="projets" aria-labelledby="t-projets">
-  <p class="eyebrow">06 / Projets &amp; Contact</p>
+  <p class="eyebrow">07 / Projets &amp; Contact</p>
   <h2 id="t-projets"><span class="accent">Réalisations</span>.</h2>
   <p class="lead">Quatre projets personnels, en ligne et consultables.</p>
 
@@ -844,7 +892,7 @@ su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
 <script>
 (function(){
   "use strict";
-  var SECTIONS = ["accueil","parcours","experience","e5","competences","certifications","projets"];
+  var SECTIONS = ["accueil","parcours","experience","e5","competences","certifications","veille","projets"];
   var navButtons = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
   var burger = document.getElementById("burger");
   var mobileMenu = document.getElementById("mobileMenu");
