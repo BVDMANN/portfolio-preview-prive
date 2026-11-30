@@ -775,47 +775,47 @@ su -s /bin/bash www-data -c "php /var/www/glpi/bin/console \
 <!-- ============ 7 · VEILLE TECHNOLOGIQUE — E6 ============ -->
 <section class="page" id="veille" aria-labelledby="t-veille">
   <p class="eyebrow">06 / Veille technologique — E6</p>
-  <h2 id="t-veille">Suivre les menaces pour <span class="accent">mieux protéger</span>.</h2>
-  <p class="lead">Thème suivi : la cybersécurité des infrastructures — journalisation, détection et réponse aux incidents. Question suivie : comment détecter et corriger vite, quand l'outil qui protège devient lui-même la cible ?</p>
+  <h2 id="t-veille">GLPI, un outil que j'ai <span class="accent">installé et configuré</span>.</h2>
+  <p class="lead">J'ai choisi GLPI, un outil de gestion des services informatiques que j'ai déjà eu l'occasion d'installer et de configurer dans différents environnements. Ce sujet est directement lié à ma formation et à mes réalisations, notamment en gestion du parc informatique, en gestion des utilisateurs et en assistance.</p>
 
   <div class="grid-3">
     <div class="card skill-card">
       <h3>Sources</h3>
-      <p>Alertes et avis du CERT-FR (ANSSI), bulletins de sécurité des éditeurs, guides de l'ANSSI.</p>
+      <p>Publications officielles et notes de version de GLPI.</p>
     </div>
     <div class="card skill-card">
       <h3>Méthode</h3>
-      <p>Chaque avis est noté : produit concerné, criticité, correctif disponible. Les avis critiques sont reliés à ma pratique — journalisation, postes, dépendances.</p>
+      <p>Je repère les nouveautés dans les notes de version pour comprendre leur intérêt dans un environnement professionnel.</p>
     </div>
     <div class="card skill-card">
       <h3>Blocs du référentiel</h3>
-      <p>Organiser son développement professionnel · Cybersécurité des services informatiques · Administration des systèmes et des réseaux. Situations liées : 01, 02 et 04.</p>
+      <p>Organiser son développement professionnel · Gérer le patrimoine informatique · Répondre aux incidents et aux demandes d'assistance · Mettre à disposition des utilisateurs un service informatique. Situations liées : 01 et 04.</p>
     </div>
   </div>
 
   <div class="grid-3">
     <div class="card skill-card">
-      <p class="ticket-eyebrow">19/11/2026 · CERT-FR — AVI-1578</p>
-      <h3>Elastic : Elasticsearch et Logstash vulnérables</h3>
-      <p>Exécution de code à distance (CVE-2026-114938). Ce que j'en retiens : les outils qui centralisent les logs sont eux-mêmes une cible — patcher la chaîne de journalisation d'abord, sinon la détection tombe avec l'outil.</p>
+      <p class="ticket-eyebrow">Nouvelles fonctionnalités · 07/10/2026</p>
+      <h3>GLPI 12 : base de connaissances refondue</h3>
+      <p>GLPI 12.0 (07/10/2026) refond la base de connaissances, contrôle les sessions et crée des OLA par groupe. Version 12.0.2 le 12/11/2026. Ce que j'en retiens : la base de connaissances et les OLA changent le quotidien du support — mieux documenter, mieux prioriser.</p>
     </div>
     <div class="card skill-card">
-      <p class="ticket-eyebrow">24/11/2026 · CERT-FR — AVI-1608</p>
-      <h3>Chrome : faille critique, correctif à appliquer</h3>
-      <p>Faille critique (CVE-2026-134401, CVSS 9,6), correctif 158.0.8127.88. Ce que j'en retiens : un poste non patché reste une porte d'entrée — la mise à jour des postes fait partie de la sécurité, pas seulement des serveurs.</p>
+      <p class="ticket-eyebrow">Utilisateurs et demandes · 16/11/2026</p>
+      <h3>Double authentification : un contournement corrigé</h3>
+      <p>CVE-2026-57151 : un technicien authentifié pouvait modifier la double authentification (2FA) d'un utilisateur plus privilégié. Corrigé en GLPI 11.0.10 et 12.0.1. Ce que j'en retiens : gérer les comptes, c'est aussi protéger l'authentification — les droits se vérifient à chaque action.</p>
     </div>
     <div class="card skill-card">
-      <p class="ticket-eyebrow">06/11/2026 · CERT-FR — AVI-1477</p>
-      <h3>Mitel : une faille venue d'une bibliothèque</h3>
-      <p>Exécution de code via la bibliothèque Brotli (CVE-2026-111497, CVSS 8,1), surnommée « node2shell ». Ce que j'en retiens : une faille peut venir d'une dépendance embarquée, pas du produit lui-même — inventorier aussi les dépendances.</p>
+      <p class="ticket-eyebrow">Sécurité · 25/09/2026</p>
+      <h3>Injection SQL via l'historique des journaux</h3>
+      <p>CVE-2026-53629 : injection SQL dans l'onglet historique (les journaux) de GLPI. Corrigé en 10.0.26 et 11.0.8. Ce que j'en retiens : même les journaux peuvent être une porte d'entrée — ils doivent être protégés comme le reste.</p>
     </div>
   </div>
 
   <div class="card">
     <h3>Ce que la veille montre</h3>
-    <p>Les failles n'arrivent pas que par les serveurs — elles passent par les postes, les outils de supervision et les bibliothèques embarquées. D'où ma méthode : journaliser, patcher vite, inventorier les dépendances. C'est ce que j'applique dans la situation 04 (cybersécurité et journalisation).</p>
+    <p>Cette veille me permet de mieux comprendre l'évolution d'un outil que j'utilise déjà en pratique et d'améliorer mes connaissances. Concrètement : ma version installée (11.0.4) est concernée par plusieurs de ces correctifs — la mise à jour fait partie du travail, comme les profils et les habilitations que je mets en place dans GLPI (situation 01).</p>
   </div>
-  <p class="note">Autres sujets suivis : ITSM et GLPI, virtualisation et Proxmox.</p>
+  <p class="note">Autres sujets suivis : virtualisation et Proxmox, cybersécurité et journalisation.</p>
 </section>
 
 <!-- ============ 8 · PROJETS & CONTACT ============ -->
